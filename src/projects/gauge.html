@@ -1,0 +1,15 @@
+title: Gauge
+description: Gauge, an evaluation and regression harness for retrieval-augmented assistants: golden sets, retrieval and safety metrics, threshold sweeps and a CI gate. Built by Vinodhini.
+<!--SPLIT-->
+    <section class="d-hero lean">
+      <a class="back" href="../index.html#projects">← Back to portfolio</a>
+      <span class="eyebrow">LLM evaluation · Python</span>
+      <h1>Gauge</h1>
+      <p class="tagline">Proof that an AI assistant works, measured on every commit.</p>
+      <div class="cta-row"><a class="btn primary" href="../gauge/report/" target="_blank" rel="noopener">Live report<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn" href="https://github.com/vinovj27/Portfolio/tree/main/gauge" target="_blank" rel="noopener">{GITHUB}Source code</a></div>
+      <img class="d-shot" src="../assets/thumbs/gauge.jpg" alt="Gauge report comparing seven retrieval configurations" width="960" height="600">
+    </section>
+<!--SPLIT-->
+    <section class="lean-block"><div class="big-figs"><div><b>88</b><span>golden questions with expected sources</span></div><div><b>7</b><span>retrieval setups compared side by side</span></div><div><b>72</b><span>threshold settings swept on a dev split</span></div></div></section>
+    <section class="lean-block"><h2 class="mini">Highlights</h2><div class="hl-cards"><article><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Real metrics</h3><p>Hit@1, MRR, nDCG, grounded answers, refusal accuracy and latency.</p></article><article><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>No overfitting</h3><p>A stratified held-out test split never influences tuning.</p></article><article><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></span><h3>CI regression gate</h3><p>The build fails if any metric drops below its checked-in threshold.</p></article><article><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg></span><h3>LLM-as-judge</h3><p>Optional Claude grader for faithfulness, kept apart from deterministic scores.</p></article></div></section>
+    <section class="lean-block"><h2 class="mini">Built with</h2><div class="chips"><span class="chip hot">Python</span><span class="chip">Evaluation</span><span class="chip">Information retrieval</span><span class="chip">Claude API</span><span class="chip">GitHub Actions</span><span class="chip">HTML report</span></div></section>

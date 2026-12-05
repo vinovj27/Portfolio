@@ -1,0 +1,30 @@
+name: Compass and Gauge
+
+on:
+  push:
+    paths: ["compass/**", "gauge/**", ".github/workflows/ai-projects.yml"]
+  pull_request:
+    paths: ["compass/**", "gauge/**", ".github/workflows/ai-projects.yml"]
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install numpy pytest
+      - name: Compass tests (Python engine, knowledge base, JS parity)
+        run: python -m pytest compass/tests -q
+      - name: Gauge tests
+        run: python -m pytest gauge/tests -q
+      - name: Evaluation gate
+        working-directory: gauge
+        run: python -m gauge --gate thresholds.json

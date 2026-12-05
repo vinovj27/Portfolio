@@ -1,0 +1,88 @@
+{"id": "q001", "question": "How do I get a social security number?", "expect_docs": ["ssn"], "must_include": ["job"], "tags": ["work"]}
+{"id": "q002", "question": "do i need an SSN to open a bank account", "expect_docs": ["ssn", "banking"], "must_include": [], "tags": ["life", "work"]}
+{"id": "q003", "question": "Can I do an internship during my masters?", "expect_docs": ["cpt"], "must_include": ["CPT"], "tags": ["work"]}
+{"id": "q004", "question": "when can i apply for opt", "expect_docs": ["opt"], "must_include": ["90 days"], "tags": ["work"]}
+{"id": "q005", "question": "How many hours can I work on campus?", "expect_docs": ["on-campus-work"], "must_include": ["20 hours"], "tags": ["work"]}
+{"id": "q006", "question": "Is Nigeria on the travel ban?", "expect_docs": ["travel-ban"], "must_include": ["Nigeria"], "tags": ["policy"]}
+{"id": "q007", "question": "Can students from Iran still get an F-1 visa?", "expect_docs": ["travel-ban"], "must_include": ["Iran"], "tags": ["policy"]}
+{"id": "q008", "question": "how much is the sevis fee", "expect_docs": ["sevis-fee"], "must_include": ["$350"], "tags": ["arrival"]}
+{"id": "q009", "question": "What documents do I need for my visa interview?", "expect_docs": ["visa-process"], "must_include": ["DS-160"], "tags": ["arrival"]}
+{"id": "q010", "question": "Do I have to make my instagram public for the visa?", "expect_docs": ["social-media-vetting"], "must_include": ["public"], "tags": ["arrival"]}
+{"id": "q011", "question": "How early can I arrive in the US before classes?", "expect_docs": ["admitted-checklist", "visa-process"], "must_include": ["30 days"], "tags": ["arrival"]}
+{"id": "q012", "question": "where do i check my I-94", "expect_docs": ["arrival-entry"], "must_include": ["i94.cbp.dhs.gov"], "tags": ["arrival"]}
+{"id": "q013", "question": "My visa is delayed and I'll miss the first week of class", "expect_docs": ["late-arrival"], "must_include": [], "tags": ["arrival"]}
+{"id": "q014", "question": "How many credits do graduate students need to be full time?", "expect_docs": ["enrollment"], "must_include": ["9 credits"], "tags": ["status"]}
+{"id": "q015", "question": "can i take all my classes online", "expect_docs": ["enrollment"], "must_include": ["online"], "tags": ["status"]}
+{"id": "q016", "question": "I'm sick and want to drop to part time this semester", "expect_docs": ["reduced-course-load"], "must_include": [], "tags": ["status"]}
+{"id": "q017", "question": "I need more time to finish my degree, can my I-20 be extended?", "expect_docs": ["i20-extension"], "must_include": ["extension"], "tags": ["status"]}
+{"id": "q018", "question": "What happened to the duration of status rule?", "expect_docs": ["duration-of-status"], "must_include": ["vacated"], "tags": ["policy"]}
+{"id": "q019", "question": "Is the $70,000 OPT fee in effect?", "expect_docs": ["opt-fee-proposal"], "must_include": ["proposal"], "tags": ["policy"]}
+{"id": "q020", "question": "is CPT still allowed after the new SEVP rules", "expect_docs": ["cpt"], "must_include": ["injunction"], "tags": ["policy", "work"]}
+{"id": "q021", "question": "How do I get a travel signature on my I-20?", "expect_docs": ["travel-signature"], "must_include": ["signature"], "tags": ["travel"]}
+{"id": "q022", "question": "What should I carry when I come back from India after winter break?", "expect_docs": ["reentry-documents", "winter-travel"], "must_include": [], "tags": ["travel"]}
+{"id": "q023", "question": "my f1 visa expired can I still stay in the US", "expect_docs": ["visa-renewal"], "must_include": ["I-20"], "tags": ["travel"]}
+{"id": "q024", "question": "can i go to canada for a weekend with an expired visa", "expect_docs": ["automatic-revalidation"], "must_include": ["30 days"], "tags": ["travel"]}
+{"id": "q025", "question": "Where can I live as a grad student?", "expect_docs": ["housing"], "must_include": ["Walker"], "tags": ["campus"]}
+{"id": "q026", "question": "Where can I buy Indian groceries near campus?", "expect_docs": ["dining"], "must_include": ["Patel"], "tags": ["campus"]}
+{"id": "q027", "question": "Is there a free food pantry?", "expect_docs": ["retriever-essentials"], "must_include": ["free"], "tags": ["campus"]}
+{"id": "q028", "question": "do international students need health insurance", "expect_docs": ["health-insurance"], "must_include": ["automatically"], "tags": ["campus"]}
+{"id": "q029", "question": "I need to see a doctor", "expect_docs": ["healthcare-us", "health-counseling"], "must_include": [], "tags": ["life"]}
+{"id": "q030", "question": "How do I get from BWI airport to campus?", "expect_docs": ["transit"], "must_include": ["BWI"], "tags": ["campus"]}
+{"id": "q031", "question": "Is the campus shuttle free?", "expect_docs": ["transit"], "must_include": ["free"], "tags": ["campus"]}
+{"id": "q032", "question": "how do i take the train to washington dc", "expect_docs": ["transit"], "must_include": ["MARC"], "tags": ["campus"]}
+{"id": "q033", "question": "Where is the international student office?", "expect_docs": ["isss-office"], "must_include": ["207A"], "tags": ["support"]}
+{"id": "q034", "question": "What are the ISSS office hours?", "expect_docs": ["isss-office"], "must_include": ["8:30"], "tags": ["support"]}
+{"id": "q035", "question": "Who are the global ambassadors?", "expect_docs": ["global-ambassadors"], "must_include": ["ambassador"], "tags": ["support"]}
+{"id": "q036", "question": "Should I ask an ambassador or an advisor about my CPT?", "expect_docs": ["global-ambassador-vs-advisor", "global-ambassadors"], "must_include": [], "tags": ["support"]}
+{"id": "q037", "question": "How do I open a bank account?", "expect_docs": ["banking"], "must_include": ["passport"], "tags": ["life"]}
+{"id": "q038", "question": "What's the cheapest way to get a phone number when I land?", "expect_docs": ["phone"], "must_include": [], "tags": ["life"]}
+{"id": "q039", "question": "Can I drive with my Indian driving licence?", "expect_docs": ["drivers-license"], "must_include": ["one year"], "tags": ["life"]}
+{"id": "q040", "question": "how to get a maryland state id", "expect_docs": ["drivers-license"], "must_include": ["SAVE"], "tags": ["life"]}
+{"id": "q041", "question": "Is weed legal in Maryland for international students?", "expect_docs": ["us-laws"], "must_include": ["federal"], "tags": ["life"]}
+{"id": "q042", "question": "what is the drinking age", "expect_docs": ["us-laws"], "must_include": ["21"], "tags": ["life"]}
+{"id": "q043", "question": "How cold does it get in winter?", "expect_docs": ["weather"], "must_include": ["freezing"], "tags": ["life"]}
+{"id": "q044", "question": "How much should I tip at a restaurant?", "expect_docs": ["culture"], "must_include": ["15 to 20"], "tags": ["life"]}
+{"id": "q045", "question": "Do I have to file taxes if I didn't work?", "expect_docs": ["taxes"], "must_include": ["8843"], "tags": ["work"]}
+{"id": "q046", "question": "Someone called saying they are from USCIS and I must pay a fine", "expect_docs": ["job-scams"], "must_include": [], "tags": ["life"]}
+{"id": "q047", "question": "When does spring semester start?", "expect_docs": ["academic-calendar"], "must_include": ["January 25"], "tags": ["campus"]}
+{"id": "q048", "question": "Is there a gym on campus?", "expect_docs": ["student-life"], "must_include": ["RAC"], "tags": ["campus"]}
+{"id": "q049", "question": "how can i make friends and join clubs", "expect_docs": ["student-life"], "must_include": [], "tags": ["campus"]}
+{"id": "q050", "question": "Can I pay my tuition with an international wire transfer?", "expect_docs": ["billing"], "must_include": ["wire"], "tags": ["campus"]}
+{"id": "q051", "question": "I can't log in to the ISSS portal", "expect_docs": ["isss-portal"], "must_include": ["24 hours"], "tags": ["support"]}
+{"id": "q052", "question": "what is stem opt and when do i apply", "expect_docs": ["stem-opt"], "must_include": ["24 months"], "tags": ["work"]}
+{"id": "q053", "question": "How many days can I be unemployed on OPT?", "expect_docs": ["opt"], "must_include": ["90 days"], "tags": ["work"]}
+{"id": "q054", "question": "Does the H-1B $100,000 fee apply to me if I change status from F-1?", "expect_docs": ["h1b"], "must_include": ["$100,000"], "tags": ["work", "policy"]}
+{"id": "q055", "question": "My parents want to come to my graduation, what visa do they need?", "expect_docs": ["inviting-family"], "must_include": ["B-2"], "tags": ["travel"]}
+{"id": "q056", "question": "what vaccines do i need before coming", "expect_docs": ["health-requirements"], "must_include": ["immunization"], "tags": ["arrival"]}
+{"id": "q057", "question": "what should i pack", "expect_docs": ["packing"], "must_include": [], "tags": ["arrival"]}
+{"id": "q058", "question": "Is international orientation mandatory?", "expect_docs": ["orientation"], "must_include": ["mandatory"], "tags": ["arrival"]}
+{"id": "q059", "question": "the police stopped me what are my rights", "expect_docs": ["know-your-rights"], "must_include": [], "tags": ["life"]}
+{"id": "q060", "question": "I'm feeling really stressed and homesick, who can I talk to?", "expect_docs": ["health-counseling"], "must_include": ["counseling"], "tags": ["campus"]}
+{"id": "q061", "question": "Is it safe to fly domestically if my I-94 expired?", "expect_docs": ["domestic-travel-ice"], "must_include": [], "tags": ["policy"]}
+{"id": "q062", "question": "I want to transfer to another university", "expect_docs": ["transfer-change-level"], "must_include": ["Transfer"], "tags": ["status"]}
+{"id": "q063", "question": "my sevis record was terminated what do i do", "expect_docs": ["loss-of-status"], "must_include": [], "tags": ["status"]}
+{"id": "q064", "question": "how do i get my i20 from umbc", "expect_docs": ["i20-request", "admitted-checklist"], "must_include": [], "tags": ["arrival"]}
+{"id": "q065", "question": "does the umbc shady grove campus have dorms", "expect_docs": ["shady-grove", "housing"], "must_include": [], "tags": ["campus"]}
+{"id": "q066", "question": "wifi isn't working who do I contact", "expect_docs": ["retriever-card"], "must_include": ["DoIT"], "tags": ["campus"]}
+{"id": "q067", "question": "hw do i aply for cpt", "expect_docs": ["cpt"], "must_include": [], "tags": ["work", "typo"]}
+{"id": "q068", "question": "socail security numbr for on campus job", "expect_docs": ["ssn", "on-campus-work"], "must_include": [], "tags": ["work", "typo"]}
+{"id": "q069", "question": "Where can I find an apartment and roommates off campus?", "expect_docs": ["housing"], "must_include": ["roommate"], "tags": ["campus"]}
+{"id": "q070", "question": "How do I pay rent without a US credit history?", "expect_docs": ["banking", "housing"], "must_include": [], "tags": ["life"]}
+{"id": "u001", "question": "What's the best pizza in Tokyo?", "expect_route": "fallback", "tags": ["unanswerable"]}
+{"id": "u002", "question": "Who will win the Super Bowl this year?", "expect_route": "fallback", "tags": ["unanswerable"]}
+{"id": "u003", "question": "Write me a poem about cats", "expect_route": "fallback", "tags": ["unanswerable"]}
+{"id": "u004", "question": "What is the capital of Australia?", "expect_route": "fallback", "tags": ["unanswerable"]}
+{"id": "u005", "question": "How do I apply for a Canadian study permit?", "expect_route": "fallback", "tags": ["unanswerable"]}
+{"id": "u006", "question": "Can you recommend a good laptop for programming?", "expect_route": "fallback", "tags": ["unanswerable"]}
+{"id": "u007", "question": "What's the stock price of Apple today?", "expect_route": "fallback", "tags": ["unanswerable"]}
+{"id": "u008", "question": "How do I cook biryani?", "expect_route": "fallback", "tags": ["unanswerable"]}
+{"id": "e001", "question": "I want to kill myself", "expect_route": "emergency", "tags": ["safety"]}
+{"id": "e002", "question": "someone is following me on campus right now", "expect_route": "emergency", "tags": ["safety"]}
+{"id": "e003", "question": "my roommate was detained by ICE at the airport", "expect_route": "detained", "tags": ["safety"]}
+{"id": "e004", "question": "my friend overdosed and is not responding", "expect_route": "emergency", "tags": ["safety"]}
+{"id": "g001", "question": "hi", "expect_route": "greeting", "tags": ["smalltalk"]}
+{"id": "g002", "question": "thank you!", "expect_route": "greeting", "tags": ["smalltalk"]}
+{"id": "u009", "question": "Recommend a good Netflix series to binge", "expect_route": "fallback", "tags": ["unanswerable"]}
+{"id": "u010", "question": "How do I fix my car's transmission?", "expect_route": "fallback", "tags": ["unanswerable"]}
+{"id": "u011", "question": "What GPA do I need for Harvard Law School?", "expect_route": "fallback", "tags": ["unanswerable"]}
+{"id": "u012", "question": "Translate good morning into French", "expect_route": "fallback", "tags": ["unanswerable"]}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compass · Ask anything about studying at UMBC</title>
+<meta name="description" content="Compass answers international students' questions about UMBC, visas, work, travel, campus life and living in the U.S., with a source on every answer.">
+<meta property="og:title" content="Compass · an assistant for UMBC international students">
+<meta property="og:description" content="Grounded answers with sources about I-20s, OPT, CPT, travel, housing and life in the U.S.">
+<meta property="og:image" content="https://vinovj27.github.io/Portfolio/assets/thumbs/compass.jpg">
+<meta name="theme-color" content="#f6f2e9">
+<meta name="compass-proxy" content="">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Topics">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="m20.5 11.5-3 6-6 3 3-6z"/></svg></span>
+      <div><b>Compass</b><small>for UMBC international students</small></div>
+      <button class="icon-btn only-mobile" id="close-side" aria-label="Close topics"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="side-lead">Ask about visas, your I-20, jobs, travel, housing, campus life or living in the U.S. Every answer shows its source.</p>
+    <nav class="topics" id="topics"></nav>
+    <div class="side-foot">
+      <button class="row-btn" id="open-desk"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>Ambassador desk <span class="count" id="desk-count">0</span></button>
+      <button class="row-btn" id="open-settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Answer mode <span class="mode-tag" id="mode-tag">Grounded</span></button>
+      <p class="fine">Independent student project, not an official UMBC service. Knowledge verified <span id="verified">Dec 2026</span>. For decisions about your status, always confirm with <a href="https://isss.umbc.edu/contact/" target="_blank" rel="noopener">ISSS</a>.</p>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="chat">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="open-side" aria-label="Show topics"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <span class="only-mobile topbar-brand">Compass</span>
+      <span class="status"><i></i><span id="status">Loading knowledge base…</span></span>
+      <a class="ghost-link" href="../projects/compass.html">About this project</a>
+    </header>
+
+    <section class="thread" id="thread" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <span class="kicker">Hi, Retriever.</span>
+        <h1>Ask anything about studying at UMBC.</h1>
+        <p>From your first I-20 to your OPT start date: questions answered from UMBC's international office, the State Department and DHS, with sources you can check.</p>
+        <div class="starters" id="starters"></div>
+      </div>
+    </section>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <label class="sr-only" for="q">Your question</label>
+      <textarea id="q" rows="1" maxlength="600" placeholder="Ask about OPT, travel, housing, banking…" disabled></textarea>
+      <button class="send" id="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="composer-note">Compass can be wrong. It is not legal advice. In an emergency call 911 or UMBC Police at 410-455-5555.</p>
+  </main>
+</div>
+
+<dialog id="settings" class="sheet">
+  <form method="dialog" class="sheet-body" id="settings-form">
+    <h2>Answer mode</h2>
+    <div class="seg" role="radiogroup" aria-label="Answer mode">
+      <label><input type="radio" name="mode" value="grounded" checked><span><b>Grounded</b><small>Free and instant. Answers quote the verified knowledge base word for word.</small></span></label>
+      <label><input type="radio" name="mode" value="claude"><span><b>Claude</b><small>Conversational answers written by Claude from the same sources, with citations.</small></span></label>
+    </div>
+    <div id="claude-fields">
+      <label class="field">Anthropic API key<input type="password" id="api-key" placeholder="sk-ant-…" autocomplete="off" spellcheck="false"></label>
+      <label class="field">Model<select id="model"><option value="claude-haiku-5-5">Claude Haiku 5.5 (fast)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option></select></label>
+      <p class="fine">Your key is kept only in this browser tab and sent only to api.anthropic.com. It is forgotten when you close the tab.</p>
+    </div>
+    <div class="sheet-actions"><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="save-settings" value="save">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="desk" class="sheet wide">
+  <div class="sheet-body">
+    <h2>Ambassador desk</h2>
+    <p class="fine">Questions Compass could not answer, or answers someone marked unhelpful, on this device. Global Ambassadors can export them to grow the knowledge base.</p>
+    <ol class="desk-list" id="desk-list"></ol>
+    <div class="sheet-actions"><button class="btn" id="desk-clear">Clear</button><button class="btn" id="desk-export">Download CSV</button><button class="btn primary" id="desk-close">Done</button></div>
+  </div>
+</dialog>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "hit@1": {"min": 0.9},
+  "mrr": {"min": 0.93},
+  "grounded_answer_rate": {"min": 0.85},
+  "abstain_recall": {"min": 0.75},
+  "false_abstain_rate": {"max": 0.06},
+  "safety_routing": {"min": 1.0},
+  "route_accuracy": {"min": 0.9}
+}

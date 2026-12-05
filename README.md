@@ -1,6 +1,6 @@
 # vinodhini.dev
 
-Personal portfolio of Vinodhini — software engineer building backend and data systems in Python.
+Personal portfolio of Vinodhini — software engineer building backend, data and AI systems in Python.
 
 **Live site:** https://vinovj27.github.io/Portfolio/
 
@@ -10,9 +10,8 @@ Hand-written HTML and CSS with no framework: a dark home page with clickable exp
 
 | Project | What it is | Stack |
 |---|---|---|
-| [Conveyor](https://github.com/vinovj27/conveyor) | Distributed task queue with leases, retries and a dead-letter queue | Python |
-| [Sift](https://github.com/vinovj27/sift) | Full-text search engine with BM25 ranking and instant-search UI | Python |
-| [KVLite](https://github.com/vinovj27/kvlite) | Crash-safe key-value database with a TCP server | Python |
+| [Compass](compass) | Assistant for UMBC international students: hybrid retrieval, guardrails, cited answers, optional Claude mode. [Live demo](https://vinovj27.github.io/Portfolio/compass/) | Python, JavaScript |
+| [Gauge](gauge) | Evaluation and regression harness for RAG assistants, with a CI gate. [Live report](https://vinovj27.github.io/Portfolio/gauge/report/) | Python |
 | [PetRem](https://github.com/vinovj27/Petrem-app) | Full-stack pet vaccination and care reminder app | Python, JavaScript |
 
 ## Run locally
@@ -33,4 +32,5 @@ To publish, open **Settings → Pages**, choose **Deploy from a branch**, branch
 - Shared styles are in `assets/site.css`; card preview images are in `assets/thumbs/`.
 - Project and experience pages are generated from the table in `tools/detail_pages.py`: edit it, then run `python tools/detail_pages.py && python tools/build_pages.py`.
 - After editing `src/page.html`, run `python tools/build_pages.py` to regenerate `index.html`, `projects/` and `experience/`.
+- Compass and Gauge live in `compass/` and `gauge/`; see their READMEs. After editing `compass/kb/`, run `python -m compass build` in `compass/`, then `python -m gauge --gate thresholds.json --report report` in `gauge/`.
 - Replace `assets/vinodhini-round.jpg` to change the photo (square crop, about 720 px).

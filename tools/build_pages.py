@@ -20,9 +20,8 @@ GITHUB = '<svg viewBox="0 0 16 16" aria-hidden="true" style="fill:currentColor;s
 
 PAGES = [
     ("experience", "tcs", "Experience", "Software Engineering Intern · TCS"),
-    ("projects", "conveyor", "Project", "Conveyor"),
-    ("projects", "sift", "Project", "Sift"),
-    ("projects", "kvlite", "Project", "KVLite"),
+    ("projects", "compass", "Project", "Compass"),
+    ("projects", "gauge", "Project", "Gauge"),
     ("projects", "petrem", "Project", "PetRem"),
 ]
 
