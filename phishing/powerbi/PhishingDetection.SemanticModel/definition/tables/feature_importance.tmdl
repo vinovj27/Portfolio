@@ -1,0 +1,53 @@
+table feature_importance
+	lineageTag: f80c48b0-1f8a-5ef0-98b5-1dc474ba5b4c
+
+	measure 'Importance (PR-AUC drop)' = VAR m = [Selected model] RETURN CALCULATE(SUM(feature_importance[pr_auc_drop]), feature_importance[model] = m)
+		formatString: 0.000
+		lineageTag: 3fe2d211-3f15-5d6f-b3ba-88e4a15fa3da
+
+	column model
+		dataType: string
+		lineageTag: fabc41b4-94f3-edd9-b9c7-028e619d2b74
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column feature
+		dataType: string
+		lineageTag: f2011612-97d1-f09e-b7b1-2e0abc983fd8
+		summarizeBy: none
+		sourceColumn: feature
+
+		annotation SummarizationSetBy = Automatic
+
+	column pr_auc_drop
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 79e4171e-e932-1d7c-278a-e08801818bb7
+		summarizeBy: none
+		sourceColumn: pr_auc_drop
+
+		annotation SummarizationSetBy = Automatic
+
+	column std
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 4f46e994-7fff-fb2d-b551-3e90a6da14ca
+		summarizeBy: none
+		sourceColumn: std
+
+		annotation SummarizationSetBy = Automatic
+
+	partition feature_importance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "feature_importance.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"feature", type text}, {"pr_auc_drop", type number}, {"std", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

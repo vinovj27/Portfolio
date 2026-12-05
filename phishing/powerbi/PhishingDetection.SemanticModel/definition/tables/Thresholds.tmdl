@@ -1,0 +1,23 @@
+table Thresholds
+	lineageTag: 0091efee-7f9b-5f0e-2721-1eb7226d0a23
+
+	column threshold
+		dataType: double
+		formatString: 0.00
+		lineageTag: ac3fa1fe-4341-3b3c-676d-3cd78bae6990
+		summarizeBy: none
+		sourceColumn: threshold
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Thresholds = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromColumns({List.Transform(List.Numbers(1, 49), each Number.Round(_ * 0.02, 2))}, {"threshold"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"threshold", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

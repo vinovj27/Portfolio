@@ -1,0 +1,17 @@
+Model,Actual,Predicted,Emails
+Logistic Regression,Legitimate,Legitimate,155341
+Logistic Regression,Legitimate,Phishing,0
+Logistic Regression,Phishing,Legitimate,2111
+Logistic Regression,Phishing,Phishing,2
+Decision Tree,Legitimate,Legitimate,154384
+Decision Tree,Legitimate,Phishing,957
+Decision Tree,Phishing,Legitimate,1385
+Decision Tree,Phishing,Phishing,728
+Random Forest,Legitimate,Legitimate,155247
+Random Forest,Legitimate,Phishing,94
+Random Forest,Phishing,Legitimate,1562
+Random Forest,Phishing,Phishing,551
+Gradient Boosting,Legitimate,Legitimate,155322
+Gradient Boosting,Legitimate,Phishing,19
+Gradient Boosting,Phishing,Legitimate,2036
+Gradient Boosting,Phishing,Phishing,77

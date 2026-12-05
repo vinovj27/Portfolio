@@ -1,0 +1,50 @@
+// Measures for the 'Confusion' table (data/confusion_matrix.csv: Model, Actual, Predicted, Emails).
+// Create them in a 'Measures' table: Modeling > New table > Measures = ROW("x", 1), then add each measure.
+
+Emails = SUM ( Confusion[Emails] )
+
+TP = CALCULATE ( [Emails], Confusion[Actual] = "Phishing", Confusion[Predicted] = "Phishing" )
+FN = CALCULATE ( [Emails], Confusion[Actual] = "Phishing", Confusion[Predicted] = "Legitimate" )
+FP = CALCULATE ( [Emails], Confusion[Actual] = "Legitimate", Confusion[Predicted] = "Phishing" )
+TN = CALCULATE ( [Emails], Confusion[Actual] = "Legitimate", Confusion[Predicted] = "Legitimate" )
+
+Phishing Emails = [TP] + [FN]
+Legitimate Emails = [TN] + [FP]
+
+Accuracy = DIVIDE ( [TP] + [TN], [Emails] )
+Precision = DIVIDE ( [TP], [TP] + [FP] )
+Recall = DIVIDE ( [TP], [TP] + [FN] )
+Specificity = DIVIDE ( [TN], [TN] + [FP] )
+F1 Score = DIVIDE ( 2 * [Precision] * [Recall], [Precision] + [Recall] )
+Balanced Accuracy = ( [Recall] + [Specificity] ) / 2
+
+MCC =
+VAR tp = [TP]
+VAR tn = [TN]
+VAR fp = [FP]
+VAR fn = [FN]
+RETURN
+    DIVIDE ( tp * tn - fp * fn, SQRT ( ( tp + fp ) * ( tp + fn ) * ( tn + fp ) * ( tn + fn ) ) )
+
+// The "always say legitimate" baseline that every model must beat.
+Baseline Accuracy = DIVIDE ( [Legitimate Emails], [Emails] )
+Accuracy Lift vs Baseline = [Accuracy] - [Baseline Accuracy]
+
+Phishing Missed = [FN]
+Phishing Caught Label = FORMAT ( [TP], "#,0" ) & " of " & FORMAT ( [Phishing Emails], "#,0" ) & " caught"
+False Alarms per 10k = DIVIDE ( [FP], [Legitimate Emails] ) * 10000
+
+// What-if parameters: Modeling > New parameter > Numeric range.
+//   'Cost per Missed Phish'  0 to 5000, increment 50, default 1000
+//   'Cost per False Alarm'   0 to 100,  increment 1,  default 5
+Expected Cost =
+[FN] * 'Cost per Missed Phish'[Cost per Missed Phish Value]
+    + [FP] * 'Cost per False Alarm'[Cost per False Alarm Value]
+
+Best Model by Cost =
+VAR ranked =
+    ADDCOLUMNS ( ALL ( Confusion[Model] ), "@cost", [Expected Cost] )
+RETURN
+    MAXX ( TOPN ( 1, ranked, [@cost], ASC ), Confusion[Model] )
+
+Is Best Model = IF ( SELECTEDVALUE ( Confusion[Model] ) = [Best Model by Cost], 1, 0 )

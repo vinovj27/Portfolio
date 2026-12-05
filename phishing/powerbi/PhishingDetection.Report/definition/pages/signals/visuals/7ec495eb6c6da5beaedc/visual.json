@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7ec495eb6c6da5beaedc",
+  "position": {
+    "x": 876,
+    "y": 416,
+    "z": 4000,
+    "height": 280,
+    "width": 380,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "emails"
+                    }
+                  },
+                  "Property": "class"
+                }
+              },
+              "queryRef": "emails.class",
+              "nativeQueryRef": "class"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "emails"
+                    }
+                  },
+                  "Property": "Unique emails (label)"
+                }
+              },
+              "queryRef": "emails.Unique emails (label)",
+              "nativeQueryRef": "Unique emails (label)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "emails"
+                    }
+                  },
+                  "Property": "Avg words"
+                }
+              },
+              "queryRef": "emails.Avg words",
+              "nativeQueryRef": "Avg words"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "emails"
+                    }
+                  },
+                  "Property": "Avg links"
+                }
+              },
+              "queryRef": "emails.Avg links",
+              "nativeQueryRef": "Avg links"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "emails"
+                    }
+                  },
+                  "Property": "Avg urgent keywords"
+                }
+              },
+              "queryRef": "emails.Avg urgent keywords",
+              "nativeQueryRef": "Avg urgent keywords"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "emails"
+                    }
+                  },
+                  "Property": "Spelling errors per 100 words"
+                }
+              },
+              "queryRef": "emails.Spelling errors per 100 words",
+              "nativeQueryRef": "Spelling errors per 100 words"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average profile by class'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

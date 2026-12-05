@@ -1,0 +1,40 @@
+table data_quality
+	lineageTag: e0432e55-5e12-5718-9aff-285798b9e5a8
+
+	measure 'Always-safe accuracy' = CALCULATE(MAX(data_quality[value]), data_quality[metric] = "always_safe_accuracy_poster_split")
+		formatString: 0.00%
+		lineageTag: a09cdb4b-4853-8eab-ff71-146f2abafb9b
+
+	measure 'Test rows seen in training' = CALCULATE(MAX(data_quality[value]), data_quality[metric] = "poster_test_rows_seen_in_train")
+		formatString: 0.0%
+		lineageTag: 6310e166-3056-80da-02f8-3bd66039a6d7
+
+	column metric
+		dataType: string
+		lineageTag: dd19ee74-358c-95d2-a896-17289953de1d
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 34afa33f-6fc1-c424-fba4-3cb5831462d0
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition data_quality = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "data_quality.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"metric", type text}, {"value", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

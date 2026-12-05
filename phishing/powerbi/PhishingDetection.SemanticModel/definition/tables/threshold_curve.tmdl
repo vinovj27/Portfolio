@@ -1,0 +1,130 @@
+table threshold_curve
+	lineageTag: b0d59187-76af-f309-1be9-2ae4d42511c3
+
+	measure 'Selected model' = SELECTEDVALUE('Models'[model], "Random Forest")
+		lineageTag: 1402471a-c5f2-3551-e30e-cb3964cb0b6c
+
+	measure 'Selected threshold' = SELECTEDVALUE('Thresholds'[threshold], 0.5)
+		formatString: 0.00
+		lineageTag: 49377091-ce06-dcdd-3413-7e90583fc47d
+
+	measure 'Curve precision' = VAR m = [Selected model] RETURN CALCULATE(AVERAGE(threshold_curve[precision]), threshold_curve[model] = m)
+		formatString: 0%
+		lineageTag: 39600f03-2b7a-20d9-84c4-ab408e9d785b
+
+	measure 'Curve recall' = VAR m = [Selected model] RETURN CALCULATE(AVERAGE(threshold_curve[recall]), threshold_curve[model] = m)
+		formatString: 0%
+		lineageTag: a2a49ff2-3e59-026b-ca77-cfab728c3e73
+
+	measure 'Curve F1' = VAR m = [Selected model] RETURN CALCULATE(AVERAGE(threshold_curve[f1]), threshold_curve[model] = m)
+		formatString: 0.00
+		lineageTag: 02a2f806-a071-67a3-87f7-7153821da2f9
+
+	measure 'Caught at threshold' = VAR m = [Selected model] VAR t = [Selected threshold] RETURN CALCULATE(SUM(threshold_curve[tp]), threshold_curve[model] = m, threshold_curve[threshold] = t)
+		formatString: #,0
+		lineageTag: e240625b-f081-db38-e85b-a5b4ff0b49ce
+
+	measure 'Missed at threshold' = VAR m = [Selected model] VAR t = [Selected threshold] RETURN CALCULATE(SUM(threshold_curve[fn]), threshold_curve[model] = m, threshold_curve[threshold] = t)
+		formatString: #,0
+		lineageTag: e077b7fb-05f6-8e2c-d46e-bb1fc7add9f0
+
+	measure 'False alarms at threshold' = VAR m = [Selected model] VAR t = [Selected threshold] RETURN CALCULATE(SUM(threshold_curve[fp]), threshold_curve[model] = m, threshold_curve[threshold] = t)
+		formatString: #,0
+		lineageTag: 0ab99b87-4004-8be0-e5a2-e9dffb9dac7c
+
+	measure 'Precision at threshold' = VAR m = [Selected model] VAR t = [Selected threshold] RETURN CALCULATE(AVERAGE(threshold_curve[precision]), threshold_curve[model] = m, threshold_curve[threshold] = t)
+		formatString: 0.0%
+		lineageTag: 8c2adeb5-461d-7457-2587-def87b4501af
+
+	measure 'Recall at threshold' = VAR m = [Selected model] VAR t = [Selected threshold] RETURN CALCULATE(AVERAGE(threshold_curve[recall]), threshold_curve[model] = m, threshold_curve[threshold] = t)
+		formatString: 0.0%
+		lineageTag: 5387052e-fb24-8722-43d2-63709ce59e5a
+
+	column model
+		dataType: string
+		lineageTag: 083d4f68-2880-ab19-e4ff-3afb78217028
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column threshold
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 8459fd1e-58b4-57bc-2e08-b7d510eeacad
+		summarizeBy: none
+		sourceColumn: threshold
+
+		annotation SummarizationSetBy = Automatic
+
+	column flagged
+		dataType: int64
+		lineageTag: 0075aa93-1d2b-a140-3841-fa39ae15d964
+		summarizeBy: none
+		sourceColumn: flagged
+
+		annotation SummarizationSetBy = Automatic
+
+	column tp
+		dataType: int64
+		lineageTag: 3c7bcee6-cd12-b21a-8cbe-e5b04bc74fee
+		summarizeBy: none
+		sourceColumn: tp
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp
+		dataType: int64
+		lineageTag: 6ca3fc98-db61-4ae2-d327-ac4cd4b08075
+		summarizeBy: none
+		sourceColumn: fp
+
+		annotation SummarizationSetBy = Automatic
+
+	column fn
+		dataType: int64
+		lineageTag: 838ed32f-4496-9f34-4c39-7cefdf474862
+		summarizeBy: none
+		sourceColumn: fn
+
+		annotation SummarizationSetBy = Automatic
+
+	column precision
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 40359352-d1fc-6a78-ae85-d76478e59e42
+		summarizeBy: none
+		sourceColumn: precision
+
+		annotation SummarizationSetBy = Automatic
+
+	column recall
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 03e019b1-4530-f52f-e937-cfded93cbefd
+		summarizeBy: none
+		sourceColumn: recall
+
+		annotation SummarizationSetBy = Automatic
+
+	column f1
+		dataType: double
+		formatString: 0.0000
+		lineageTag: cf9d16b6-2f0d-2000-22d1-75431391dcca
+		summarizeBy: none
+		sourceColumn: f1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition threshold_curve = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "threshold_curve.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"threshold", type number}, {"flagged", Int64.Type}, {"tp", Int64.Type}, {"fp", Int64.Type}, {"fn", Int64.Type}, {"precision", type number}, {"recall", type number}, {"f1", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

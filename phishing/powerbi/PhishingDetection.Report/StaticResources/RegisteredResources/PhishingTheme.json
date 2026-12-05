@@ -1,0 +1,78 @@
+{
+  "name": "Phishing Study",
+  "dataColors": [
+    "#6C3BFF",
+    "#E5484D",
+    "#1B1F3B",
+    "#12A150",
+    "#F5A524",
+    "#2D9CDB",
+    "#9B51E0",
+    "#8A8FA3"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B1F3B",
+  "tableAccent": "#6C3BFF",
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F5FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E3E5EF"
+              }
+            },
+            "radius": 12
+          }
+        ],
+        "padding": [
+          {
+            "top": 10,
+            "bottom": 10,
+            "left": 12,
+            "right": 12
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#1B1F3B"
+              }
+            },
+            "fontSize": 11,
+            "bold": true
+          }
+        ]
+      }
+    }
+  }
+}

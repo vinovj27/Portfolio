@@ -41,6 +41,20 @@ PAGES = {
        ("refresh","CI regression gate","The build fails if any metric drops below its checked-in threshold."),
        ("file","LLM-as-judge","Optional Claude grader for faithfulness, kept apart from deterministic scores.")],
    stack=["Python","Evaluation","Information retrieval","Claude API","GitHub Actions","HTML report"]),
+ ("projects","phishing"): dict(
+   title="Phishing Detection Dashboard", desc="A Power BI dashboard that re-runs an email phishing detection study on 524,846 real emails and shows why its 98.9% accuracy was misleading. Built by Vinodhini.",
+   back="../index.html#projects", eyebrow="Power BI · DAX · Machine learning", h1="Phishing Detection",
+   tagline="My class project reported 98.9% accuracy. Re-running it honestly on the real data told a very different story.",
+   buttons=[("Download .pbix","../phishing/powerbi/Phishing-Detection-Dashboard.pbix",True),("Source code","https://github.com/vinovj27/Portfolio/tree/main/phishing",False)],
+   shot=("../assets/thumbs/phishing-overview.jpg","Power BI overview page: accuracy near 99% for every model while phishing recall is 0-35%"),
+   figs=[("98.7%","accuracy from labelling every email 'safe'"),("61%","of rows were exact duplicates"),("12×","better than chance after an honest re-run (PR-AUC 0.35)")],
+   hl=[("search","Found the flaw","Only 1.3% of emails are phishing, and 75% of test rows were also in training, so accuracy hid near-zero recall."),
+       ("shield","Honest re-evaluation","Duplicates removed, a grouped split, class weights, ratio features and thresholds tuned on validation data."),
+       ("chart","Power BI as code","Model, DAX measures and pages generated as a Power BI project, with a what-if threshold explorer.")],
+   gallery=[("../phishing/powerbi/screenshots/2-models.jpg","Honest model comparison page with precision, recall and PR-AUC per model"),
+            ("../phishing/powerbi/screenshots/3-threshold.jpg","Threshold explorer page with precision and recall curves"),
+            ("../phishing/powerbi/screenshots/4-signals.jpg","Feature importance and class profiles page")],
+   stack=["Power BI","DAX","Power Query (M)","Python","scikit-learn","pandas"]),
  ("projects","petrem"): dict(
    title="PetRem", desc="PetRem, a full-stack pet vaccination and care reminder app: Python REST API, SQLite and a single-page frontend. Built by Vinodhini.",
    back="../index.html#projects", eyebrow="Full-stack web app · Python + JavaScript", h1="PetRem",
@@ -80,8 +94,10 @@ def fragment(p):
     figs = "".join(f'<div><b>{n}</b><span>{l}</span></div>' for n,l in p["figs"])
     hl = "".join(f'<article><span class="ic">{icon(i)}</span><h3>{t}</h3><p>{d}</p></article>' for i,t,d in p["hl"])
     chips = "".join(f'<span class="chip{" hot" if k==0 else ""}">{c}</span>' for k,c in enumerate(p["stack"]))
+    gallery = "".join(f'<img src="{src}" alt="{alt}" width="1327" height="749" loading="lazy">' for src, alt in p.get("gallery", []))
+    gallery = f'\n    <section class="lean-block"><h2 class="mini">Inside the report</h2><div class="gallery">{gallery}</div></section>' if gallery else ""
     body = f'''
-    <section class="lean-block"><div class="big-figs">{figs}</div></section>
+    <section class="lean-block"><div class="big-figs">{figs}</div></section>{gallery}
     <section class="lean-block"><h2 class="mini">Highlights</h2><div class="hl-cards">{hl}</div></section>
     <section class="lean-block"><h2 class="mini">Built with</h2><div class="chips">{chips}</div></section>
 '''

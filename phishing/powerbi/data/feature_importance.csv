@@ -1,0 +1,53 @@
+model,feature,pr_auc_drop,std
+Logistic Regression,Words,0.07648,0.001447
+Logistic Regression,Unique words,0.080235,0.001148
+Logistic Regression,Stopwords,-0.004103,0.000882
+Logistic Regression,Links,0.073451,0.000688
+Logistic Regression,Unique link domains,0.064419,0.000532
+Logistic Regression,Email addresses,0.049825,0.00102
+Logistic Regression,Spelling errors,0.059844,0.002153
+Logistic Regression,Urgent keywords,-0.000323,0.001296
+Logistic Regression,Unique-word ratio,0.086377,0.000806
+Logistic Regression,Stopword ratio,0.037412,0.001115
+Logistic Regression,Spelling-error ratio,0.040155,0.000999
+Logistic Regression,Links per 100 words,-0.008193,0.001309
+Logistic Regression,Domains per link,0.046471,0.00083
+Decision Tree,Words,0.027356,0.002062
+Decision Tree,Unique words,0.105686,0.00217
+Decision Tree,Stopwords,0.02246,0.001593
+Decision Tree,Links,0.008588,0.000695
+Decision Tree,Unique link domains,0.003968,0.000155
+Decision Tree,Email addresses,0.113496,0.004999
+Decision Tree,Spelling errors,0.096547,0.004762
+Decision Tree,Urgent keywords,0.02176,0.001692
+Decision Tree,Unique-word ratio,0.201512,0.001826
+Decision Tree,Stopword ratio,0.115715,0.002609
+Decision Tree,Spelling-error ratio,0.077672,0.001834
+Decision Tree,Links per 100 words,0.008395,0.000593
+Decision Tree,Domains per link,0.033671,0.00516
+Random Forest,Words,0.032547,0.000886
+Random Forest,Unique words,0.103807,0.002887
+Random Forest,Stopwords,0.041192,0.004189
+Random Forest,Links,0.011151,0.001889
+Random Forest,Unique link domains,0.013816,0.001651
+Random Forest,Email addresses,0.142331,0.005042
+Random Forest,Spelling errors,0.069214,0.003404
+Random Forest,Urgent keywords,0.047262,0.0016
+Random Forest,Unique-word ratio,0.250522,0.003947
+Random Forest,Stopword ratio,0.116128,0.003652
+Random Forest,Spelling-error ratio,0.07687,0.001812
+Random Forest,Links per 100 words,0.018036,0.002077
+Random Forest,Domains per link,0.014307,0.001871
+Gradient Boosting,Words,0.029499,0.00131
+Gradient Boosting,Unique words,0.093586,0.004912
+Gradient Boosting,Stopwords,0.009243,0.001183
+Gradient Boosting,Links,0.022495,0.003635
+Gradient Boosting,Unique link domains,0.006604,0.000593
+Gradient Boosting,Email addresses,0.124237,0.004569
+Gradient Boosting,Spelling errors,0.050758,0.002528
+Gradient Boosting,Urgent keywords,0.029329,0.001433
+Gradient Boosting,Unique-word ratio,0.211608,0.002999
+Gradient Boosting,Stopword ratio,0.114625,0.001952
+Gradient Boosting,Spelling-error ratio,0.058604,0.001597
+Gradient Boosting,Links per 100 words,0.009391,0.001815
+Gradient Boosting,Domains per link,0.016459,0.00351

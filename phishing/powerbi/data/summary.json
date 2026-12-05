@@ -1,0 +1,16 @@
+{
+ "rows": 524846,
+ "phishing_rows": 6949,
+ "phishing_share": 0.013240074231298323,
+ "duplicate_rows": 319794,
+ "duplicate_share": 0.6093101595515636,
+ "unique_emails": 205052,
+ "unique_phishing": 6081,
+ "conflicting_feature_vectors": 649,
+ "poster_test_rows_seen_in_train": 0.7464465812237225,
+ "always_safe_accuracy_poster_split": 0.9869803244122093,
+ "best_model": "Random Forest",
+ "best_pr_auc": 0.3474657187178962,
+ "best_recall": 0.3312428734321551,
+ "best_precision": 0.3976728268309377
+}

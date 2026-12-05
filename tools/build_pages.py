@@ -22,6 +22,7 @@ PAGES = [
     ("experience", "tcs", "Experience", "Software Engineering Intern · TCS"),
     ("projects", "compass", "Project", "Compass"),
     ("projects", "gauge", "Project", "Gauge"),
+    ("projects", "phishing", "Project", "Phishing Detection"),
     ("projects", "petrem", "Project", "PetRem"),
 ]
 

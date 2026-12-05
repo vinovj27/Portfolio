@@ -3,3 +3,6 @@
 .vscode/
 __pycache__/
 .pytest_cache/
+
+# Raw Kaggle download (Apache 2.0); see phishing/README.md
+phishing/analysis/email_phishing_data.csv

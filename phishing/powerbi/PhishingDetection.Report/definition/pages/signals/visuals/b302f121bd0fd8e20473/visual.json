@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b302f121bd0fd8e20473",
+  "position": {
+    "x": 24,
+    "y": 306,
+    "z": 5000,
+    "height": 390,
+    "width": 260,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Takeaways",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "fontWeight": "bold",
+                      "color": "#1B1F3B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Length-normalised ratios beat raw counts: they describe writing style, not email length.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Surprise: safe emails here contain links more often than phishing ones. Most safe mail is Enron corporate email, so the model partly learns the source, not universal phishing rules.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Urgent words appear in about a quarter of both classes, so on their own they barely separate them.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Eight count features cap performance; the next step is text features (TF-IDF or embeddings) on raw emails.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F5C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

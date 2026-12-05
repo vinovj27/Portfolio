@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "PhishingDetection"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1b35c01f-5dcb-4e6a-8d05-4c1b5dd8a9b8"
+  }
+}

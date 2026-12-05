@@ -1,0 +1,80 @@
+table poster_vs_replication
+	lineageTag: 3bcb6421-a0c9-d12e-4bfe-8dcf55615a70
+
+	measure 'Reported accuracy' = SUM(poster_vs_replication[poster_reported_accuracy])
+		formatString: 0.0%
+		lineageTag: c62f34b7-2cd4-c39c-0e3f-887a034a9294
+
+	measure 'Replicated accuracy' = SUM(poster_vs_replication[replicated_accuracy])
+		formatString: 0.0%
+		lineageTag: 2ab93934-12c0-cf86-7128-3dc641287aeb
+
+	measure 'Phishing recall' = SUM(poster_vs_replication[replicated_recall])
+		formatString: 0.0%
+		lineageTag: cdcc9710-5e39-4a24-2ccb-c8129a336d73
+
+	column model
+		dataType: string
+		lineageTag: 2a75f14a-3b56-c2ad-bee1-55d1586fcab2
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column poster_reported_accuracy
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 1b743af7-8147-09bd-176f-3a3ec8cfbfb7
+		summarizeBy: none
+		sourceColumn: poster_reported_accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	column replicated_accuracy
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 6c09d1f3-11cc-11e7-8543-69e08d901bda
+		summarizeBy: none
+		sourceColumn: replicated_accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	column replicated_recall
+		dataType: double
+		formatString: 0.0000
+		lineageTag: a60573a6-fea5-0a2b-0b93-f8d1d2c9c83e
+		summarizeBy: none
+		sourceColumn: replicated_recall
+
+		annotation SummarizationSetBy = Automatic
+
+	column replicated_precision
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 1dfc6fdd-c640-eece-b0ad-967006046cc4
+		summarizeBy: none
+		sourceColumn: replicated_precision
+
+		annotation SummarizationSetBy = Automatic
+
+	column replicated_f1
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 535eac86-e94e-7450-b043-954df6423cc0
+		summarizeBy: none
+		sourceColumn: replicated_f1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition poster_vs_replication = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "poster_vs_replication.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"poster_reported_accuracy", type number}, {"replicated_accuracy", type number}, {"replicated_recall", type number}, {"replicated_precision", type number}, {"replicated_f1", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

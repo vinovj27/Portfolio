@@ -1,0 +1,191 @@
+table model_metrics
+	lineageTag: 05647fd4-395d-c73e-6939-c4fec5966eb1
+
+	measure 'Precision (phishing)' = CALCULATE(MAX(model_metrics[precision]), model_metrics[protocol] = "Proper protocol")
+		formatString: 0.0%
+		lineageTag: 398242f2-86b8-077e-160b-af353e93be00
+
+	measure 'Recall (phishing)' = CALCULATE(MAX(model_metrics[recall]), model_metrics[protocol] = "Proper protocol")
+		formatString: 0.0%
+		lineageTag: b3616b49-1411-070e-e1a2-d7cd72609541
+
+	measure 'F1 score' = CALCULATE(MAX(model_metrics[f1]), model_metrics[protocol] = "Proper protocol")
+		formatString: 0.000
+		lineageTag: 57fdaaf9-7acb-592b-5125-2da40d898ffe
+
+	measure PR-AUC = CALCULATE(MAX(model_metrics[pr_auc]), model_metrics[protocol] = "Proper protocol")
+		formatString: 0.000
+		lineageTag: 10d53b6d-2312-fe12-bbd4-1c803a02a20b
+
+	measure ROC-AUC = CALCULATE(MAX(model_metrics[roc_auc]), model_metrics[protocol] = "Proper protocol")
+		formatString: 0.000
+		lineageTag: 3e1fa65f-6103-9a81-e8cf-d841cef32d72
+
+	measure 'Threshold used' = CALCULATE(MAX(model_metrics[threshold]), model_metrics[protocol] = "Proper protocol")
+		formatString: 0.00
+		lineageTag: 0179f982-40f4-5db3-eafa-746f3e4812e7
+
+	measure 'Phishing caught' = CALCULATE(SUM(model_metrics[tp]), model_metrics[protocol] = "Proper protocol")
+		formatString: #,0
+		lineageTag: 03ddfb7b-9aa0-594b-8694-5f5530e69b97
+
+	measure 'Phishing missed' = CALCULATE(SUM(model_metrics[fn]), model_metrics[protocol] = "Proper protocol")
+		formatString: #,0
+		lineageTag: 8ac35562-e0d6-1814-9627-bc7952224072
+
+	measure 'False alarms' = CALCULATE(SUM(model_metrics[fp]), model_metrics[protocol] = "Proper protocol")
+		formatString: #,0
+		lineageTag: d1d01a77-a7be-46d1-39fa-bebca4a10432
+
+	measure 'RF PR-AUC, raw counts' = CALCULATE(MAX(model_metrics[pr_auc]), model_metrics[protocol] = "Proper, raw counts only", model_metrics[model] = "Random Forest")
+		formatString: 0.000
+		lineageTag: 2b8d071e-137b-eb98-7ed8-3cfe95fc25b9
+
+	measure 'RF PR-AUC, with ratios' = CALCULATE(MAX(model_metrics[pr_auc]), model_metrics[protocol] = "Proper protocol", model_metrics[model] = "Random Forest")
+		formatString: 0.000
+		lineageTag: 8b26d803-f111-4eae-2193-8f7b3bd4b536
+
+	measure 'Chance PR-AUC' = CALCULATE(MAX(model_metrics[pr_auc]), model_metrics[model] = "Baseline (always safe)")
+		formatString: 0.000
+		lineageTag: 037890ea-e6d4-0d95-b8a7-b8214a6843db
+
+	column protocol
+		dataType: string
+		lineageTag: a53ccf35-9dfc-c296-0a24-acaa3a5c1b05
+		summarizeBy: none
+		sourceColumn: protocol
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: 8b38c0f2-2d2b-9205-9b2d-2b907756fccc
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column threshold
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 5e8f0de2-6d51-ac7b-a9ff-74c588b5b0c6
+		summarizeBy: none
+		sourceColumn: threshold
+
+		annotation SummarizationSetBy = Automatic
+
+	column accuracy
+		dataType: double
+		formatString: 0.0000
+		lineageTag: e29a2ff1-cb44-84e0-8b29-7d6e5a3b4548
+		summarizeBy: none
+		sourceColumn: accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	column precision
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 20496916-afa0-5d99-5801-967e272bff1e
+		summarizeBy: none
+		sourceColumn: precision
+
+		annotation SummarizationSetBy = Automatic
+
+	column recall
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 674eaf7e-42a4-d7ca-22be-22bdb533a583
+		summarizeBy: none
+		sourceColumn: recall
+
+		annotation SummarizationSetBy = Automatic
+
+	column f1
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 5c8f21dd-ef54-e132-1ae0-7fe815d1d674
+		summarizeBy: none
+		sourceColumn: f1
+
+		annotation SummarizationSetBy = Automatic
+
+	column roc_auc
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 7e251b58-4ce9-dd2f-945b-493f15121cd0
+		summarizeBy: none
+		sourceColumn: roc_auc
+
+		annotation SummarizationSetBy = Automatic
+
+	column pr_auc
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 84d74f8c-add3-d9ee-d07f-4c5817b1c110
+		summarizeBy: none
+		sourceColumn: pr_auc
+
+		annotation SummarizationSetBy = Automatic
+
+	column tp
+		dataType: int64
+		lineageTag: 442a1870-43b1-7c53-a68e-6e4e6b29a905
+		summarizeBy: none
+		sourceColumn: tp
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp
+		dataType: int64
+		lineageTag: 97d6ab66-6902-e516-f3fc-8f5c6d4d3a75
+		summarizeBy: none
+		sourceColumn: fp
+
+		annotation SummarizationSetBy = Automatic
+
+	column fn
+		dataType: int64
+		lineageTag: 88237de3-e246-8d0a-cb87-5048f4d947fe
+		summarizeBy: none
+		sourceColumn: fn
+
+		annotation SummarizationSetBy = Automatic
+
+	column tn
+		dataType: int64
+		lineageTag: 3fea98ee-f6dc-3eca-a5d9-9e5dbf7f2cf2
+		summarizeBy: none
+		sourceColumn: tn
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_emails
+		dataType: int64
+		lineageTag: a456fce8-57cf-8601-5d9c-8247543f7462
+		summarizeBy: none
+		sourceColumn: test_emails
+
+		annotation SummarizationSetBy = Automatic
+
+	column train_seconds
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 025769ca-cd58-55be-ae2e-f3cc768af270
+		summarizeBy: none
+		sourceColumn: train_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	partition model_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "model_metrics.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"protocol", type text}, {"model", type text}, {"threshold", type number}, {"accuracy", type number}, {"precision", type number}, {"recall", type number}, {"f1", type number}, {"roc_auc", type number}, {"pr_auc", type number}, {"tp", Int64.Type}, {"fp", Int64.Type}, {"fn", Int64.Type}, {"tn", Int64.Type}, {"test_emails", Int64.Type}, {"train_seconds", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

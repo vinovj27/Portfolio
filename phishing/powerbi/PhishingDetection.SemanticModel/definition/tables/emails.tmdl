@@ -1,0 +1,213 @@
+table emails
+	lineageTag: af67ca2f-e7ff-cec8-6822-126de0ffc4d7
+
+	measure 'Emails in dataset' = SUM(emails[copies])
+		formatString: #,0
+		lineageTag: 065ed483-10c7-75d7-fd30-846d8cd74135
+
+	measure 'Unique emails' = COUNTROWS(emails)
+		formatString: #,0
+		lineageTag: 71a5387c-6d7f-53ba-b92d-d21cf288da17
+
+	measure 'Duplicate rows' = [Emails in dataset] - [Unique emails]
+		formatString: #,0
+		lineageTag: 9e12122c-501c-081c-9260-96e0f1a97c64
+
+	measure 'Duplicate share' = DIVIDE([Duplicate rows], [Emails in dataset])
+		formatString: 0.0%
+		lineageTag: d44889cb-156b-ec78-77ca-563a79cd569f
+
+	measure 'Phishing emails' = CALCULATE(SUM(emails[copies]), emails[label] = 1)
+		formatString: #,0
+		lineageTag: fd5fbbad-36c2-bb74-58e9-af2f7cf94b79
+
+	measure 'Phishing share' = DIVIDE([Phishing emails], [Emails in dataset])
+		formatString: 0.00%
+		lineageTag: 691abcc9-33cc-15a6-d895-5e75b9557395
+
+	measure 'Avg words' = AVERAGE(emails[num_words])
+		formatString: #,0
+		lineageTag: 16e1ce7f-418e-0be6-5545-d0474dee2b9e
+
+	measure 'Avg links' = AVERAGE(emails[num_links])
+		formatString: 0.00
+		lineageTag: 6c37d6ef-9744-8d57-8c77-c53925d32a08
+
+	measure 'Avg link domains' = AVERAGE(emails[num_unique_domains])
+		formatString: 0.00
+		lineageTag: dca8544d-3166-fa26-0ed9-d81b8753ea43
+
+	measure 'Avg urgent keywords' = AVERAGE(emails[num_urgent_keywords])
+		formatString: 0.00
+		lineageTag: 0f420cd7-a4f4-f927-269c-7fe128c5fb3a
+
+	measure 'Spelling errors per 100 words' = DIVIDE(SUM(emails[num_spelling_errors]), SUM(emails[num_words])) * 100
+		formatString: 0.0
+		lineageTag: 4e1350db-c83f-2ebe-43c8-939f57e686d2
+
+	measure 'Share with links' = DIVIDE(CALCULATE(COUNTROWS(emails), emails[num_links] > 0), COUNTROWS(emails))
+		formatString: 0.0%
+		lineageTag: cda1223b-ca56-e06d-a0d7-a67166e01afe
+
+	measure 'Share with urgent words' = DIVIDE(CALCULATE(COUNTROWS(emails), emails[num_urgent_keywords] > 0), COUNTROWS(emails))
+		formatString: 0.0%
+		lineageTag: d66c8e86-8d50-0527-9d33-bcb0affad4c6
+
+	measure 'Emails in dataset (label)' = FORMAT([Emails in dataset], "#,0", "en-US")
+		lineageTag: e5e99c08-dbdc-1941-3395-8bcdfb5010b8
+
+	measure 'Unique emails (label)' = FORMAT([Unique emails], "#,0", "en-US")
+		lineageTag: 20e11d4a-e82c-14c7-87a7-72160597a982
+
+	column email_id
+		dataType: int64
+		lineageTag: b02a90f0-432c-a889-00dd-e22e09eaf856
+		summarizeBy: none
+		sourceColumn: email_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_words
+		dataType: int64
+		lineageTag: 0d5187ca-49bb-c621-f0c8-76e391b1dbf4
+		summarizeBy: none
+		sourceColumn: num_words
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_unique_words
+		dataType: int64
+		lineageTag: 7c06decc-4a61-1ab3-5d4b-9740fb10c81c
+		summarizeBy: none
+		sourceColumn: num_unique_words
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_stopwords
+		dataType: int64
+		lineageTag: b157c02f-39a9-bc59-d492-70e69239a7f1
+		summarizeBy: none
+		sourceColumn: num_stopwords
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_links
+		dataType: int64
+		lineageTag: 85bb7b5d-5647-697e-38ad-50a47a5b0de4
+		summarizeBy: none
+		sourceColumn: num_links
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_unique_domains
+		dataType: int64
+		lineageTag: 5d15b507-0ea9-9237-a65f-0a50e6561c92
+		summarizeBy: none
+		sourceColumn: num_unique_domains
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_email_addresses
+		dataType: int64
+		lineageTag: c1b056ae-82e0-cc27-6ab2-edb64e9cb15f
+		summarizeBy: none
+		sourceColumn: num_email_addresses
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_spelling_errors
+		dataType: int64
+		lineageTag: 578673eb-9de5-e878-08f5-d8fd2766c2fc
+		summarizeBy: none
+		sourceColumn: num_spelling_errors
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_urgent_keywords
+		dataType: int64
+		lineageTag: 8bd68ebe-cfee-a8fb-84b5-3e19a85ea1e0
+		summarizeBy: none
+		sourceColumn: num_urgent_keywords
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: int64
+		lineageTag: 533f01ba-5159-143a-8425-2aed4b3dbb0a
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column copies
+		dataType: int64
+		lineageTag: 65a63a16-ae31-109a-ebd6-37ff5e9d55e9
+		summarizeBy: none
+		sourceColumn: copies
+
+		annotation SummarizationSetBy = Automatic
+
+	column split
+		dataType: string
+		lineageTag: 308af748-5640-b935-5be4-902d4ccf8ab7
+		summarizeBy: none
+		sourceColumn: split
+
+		annotation SummarizationSetBy = Automatic
+
+	column class
+		dataType: string
+		lineageTag: 4ef1c318-8ac1-6b43-a51e-92f09deb108a
+		summarizeBy: none
+		sourceColumn: class
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_logistic_regression
+		dataType: double
+		formatString: 0.0000
+		lineageTag: c2eaf518-e15f-d7fa-6294-30e2e54290c9
+		summarizeBy: none
+		sourceColumn: score_logistic_regression
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_decision_tree
+		dataType: double
+		formatString: 0.0000
+		lineageTag: ad86f4ec-8c33-9bbf-3831-5b9529cacb6a
+		summarizeBy: none
+		sourceColumn: score_decision_tree
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_random_forest
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 979c89e9-67c6-da26-f7a5-120f490a5640
+		summarizeBy: none
+		sourceColumn: score_random_forest
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_gradient_boosting
+		dataType: double
+		formatString: 0.0000
+		lineageTag: c560aa8c-a6c9-148c-c432-6295ab5c60b2
+		summarizeBy: none
+		sourceColumn: score_gradient_boosting
+
+		annotation SummarizationSetBy = Automatic
+
+	partition emails = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "emails.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"email_id", Int64.Type}, {"num_words", Int64.Type}, {"num_unique_words", Int64.Type}, {"num_stopwords", Int64.Type}, {"num_links", Int64.Type}, {"num_unique_domains", Int64.Type}, {"num_email_addresses", Int64.Type}, {"num_spelling_errors", Int64.Type}, {"num_urgent_keywords", Int64.Type}, {"label", Int64.Type}, {"copies", Int64.Type}, {"split", type text}, {"class", type text}, {"score_logistic_regression", type number}, {"score_decision_tree", type number}, {"score_random_forest", type number}, {"score_gradient_boosting", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

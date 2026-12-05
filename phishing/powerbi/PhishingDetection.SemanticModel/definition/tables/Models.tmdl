@@ -1,0 +1,22 @@
+table Models
+	lineageTag: 25ac429f-9072-293d-27a8-36ee2a148f47
+
+	column model
+		dataType: string
+		lineageTag: 80f23a61-cfbf-6f99-76b9-037efe359486
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Models = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromColumns({{"Random Forest", "Gradient Boosting", "Decision Tree", "Logistic Regression"}}, {"model"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"model", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

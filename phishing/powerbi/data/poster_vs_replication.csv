@@ -1,0 +1,5 @@
+model,poster_reported_accuracy,replicated_accuracy,replicated_recall,replicated_precision,replicated_f1
+Logistic Regression,0.9866,0.98697,0.0,0.0,0.0
+Decision Tree,0.9851,0.98461,0.35073,0.3968,0.37235
+Random Forest,0.9895,0.98968,0.26341,0.82443,0.39926
+Gradient Boosting,0.9869,0.98767,0.1078,0.66366,0.18548

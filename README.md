@@ -12,6 +12,7 @@ Hand-written HTML and CSS with no framework: a dark home page with clickable exp
 |---|---|---|
 | [Compass](compass) | Assistant for UMBC international students: hybrid retrieval, guardrails, cited answers, optional Claude mode. [Live demo](https://vinovj27.github.io/Portfolio/compass/) | Python, JavaScript |
 | [Gauge](gauge) | Evaluation and regression harness for RAG assistants, with a CI gate. [Live report](https://vinovj27.github.io/Portfolio/gauge/report/) | Python |
+| [Phishing Detection](phishing) | Power BI dashboard re-running a phishing ML study on 524,846 real emails, honestly evaluated | Power BI, DAX, Python |
 | [PetRem](https://github.com/vinovj27/Petrem-app) | Full-stack pet vaccination and care reminder app | Python, JavaScript |
 
 ## Run locally

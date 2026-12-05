@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fd77355e4b56c7bafd7d",
+  "position": {
+    "x": 840,
+    "y": 226,
+    "z": 6000,
+    "height": 470,
+    "width": 416,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "What went wrong in the original poster",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "fontWeight": "bold",
+                      "color": "#1B1F3B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Only 1.3% of emails are phishing, so labelling everything 'safe' already scores 98.7% accuracy.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Logistic Regression's 98.7% caught 0 phishing emails in the replication (2 of 2,113 in the poster).",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• 61% of rows are exact duplicates; 75% of test rows also appeared in training, inflating scores.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Accuracy was the only metric reported. Precision, recall and PR-AUC on the phishing class tell the real story.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• The next pages re-run the study properly: duplicates removed, a grouped split, class weights and tuned thresholds.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#3A3F5C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
