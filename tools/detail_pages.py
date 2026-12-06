@@ -69,7 +69,7 @@ PAGES = {
  ("experience","tcs"): dict(
    title="Software Engineering Intern, TCS", desc="Vinodhini's software engineering internship at Tata Consultancy Services, May–Aug 2026.",
    back="../index.html#experience", eyebrow="Work experience · May – Aug 2026", h1="Software Engineering Intern",
-   tagline="Tata Consultancy Services · Python data reconciliation for a bank's platform migration.",
+   tagline="Tata Consultancy Services · Python data reconciliation for Citibank's platform migration.",
    buttons=[],
    shot=("../assets/thumbs/tcs.jpg","Illustration of name records matched across systems with confidence scores"),
    figs=[("85K+","signer records reconciled"),("4","banking systems compared"),("3","analyses delivered")],
